@@ -1,7 +1,11 @@
 const express = require("express");
-const { createShortUrl } = require("../controllers/url.controller");
+const {
+  createShortUrl,
+  getAllShortUrl,
+} = require("../controllers/url.controller");
 const router = express.Router();
 
-router.get("/", createShortUrl);
+router.post("/", createShortUrl);
+router.get("/", getAllShortUrl);
 
 module.exports = router;

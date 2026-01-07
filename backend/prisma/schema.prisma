@@ -18,6 +18,7 @@ model Url {
   originalUrl String   @map("original_url")
   shortCode   String   @unique @map("short_code")
   clicks      Int      @default(0)
+  cookieUid   String?  @map("cookie_uid")
   createdAt   DateTime @default(now()) @map("created_at")
 
   @@map("urls")

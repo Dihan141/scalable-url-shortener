@@ -1,19 +1,9 @@
-require("dotenv").config();
-const { PrismaClient } = require("../generated/prisma");
-const { PrismaPg } = require("@prisma/adapter-pg");
-
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
-});
-
-const prisma = new PrismaClient({
-  adapter,
-});
+const Prisma = require("../utils/prismaClient");
 
 async function main() {
-  await prisma.url.deleteMany();
+  await Prisma.url.deleteMany();
 
-  const newUrl = await prisma.url.create({
+  const newUrl = await Prisma.url.create({
     data: {
       originalUrl: "Wasdddddddddddddddd",
       shortCode: "asdf",
@@ -27,6 +17,6 @@ main()
     process.exit(1);
   })
   .finally(async () => {
-    await prisma.$disconnect();
+    await Prisma.$disconnect();
     console.log("Seeded the database");
   });
