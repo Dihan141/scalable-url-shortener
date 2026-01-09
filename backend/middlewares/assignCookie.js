@@ -9,7 +9,7 @@ const assignCookie = async (req, res, next) => {
     res.cookie("cookieId", cookieId, {
       httpOnly: true,
       sameSite: "lax",
-      maxAge: 1000 * 60 * 60 * 24 * 365,
+      maxAge: 1000 * 60 * 60 * 24 * 30,
     });
   }
 

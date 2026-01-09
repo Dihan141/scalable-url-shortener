@@ -17,6 +17,7 @@ model Url {
   id          Int      @id @default(autoincrement())
   originalUrl String   @map("original_url")
   shortCode   String   @unique @map("short_code")
+  shortUrl    String   @unique @map("short_url")
   clicks      Int      @default(0)
   cookieUid   String?  @map("cookie_uid")
   createdAt   DateTime @default(now()) @map("created_at")
